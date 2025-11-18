@@ -1,8 +1,10 @@
+from datetime import datetime
+from os import path
+
+from dateutil.relativedelta import relativedelta
 from pandas import read_csv
 from yfinance import download
-from datetime import datetime
-from dateutil.relativedelta import relativedelta
-from os import path
+
 
 def get_data(ticker_symbol = 'AAPL', year_back=1, interval='1d', saved_filename = 'data.csv', used_saved=True):
   now = datetime.now()
@@ -20,7 +22,7 @@ def get_data(ticker_symbol = 'AAPL', year_back=1, interval='1d', saved_filename 
 
 if __name__ == "__main__":
   print("Get Data from Yahoo Finance")
-  data = get_data(used_saved=False)
+  data = get_data(year_back=2, used_saved=False)
   print(data.head())
   print(data['Price'].values[:5])
   data.describe()

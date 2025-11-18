@@ -16,8 +16,8 @@ from py_commonlib import (
     DENSE_NEURONS,
     DROPOUT_RATE,
     TRAIN_DATA_PERC,
-    MODEL_FILE,
-    SCALER_FILE,
+    MODEL_FILENAME,
+    SCALER_FILENAME,
     LSTM_UNIT_1,
     LSTM_UNIT_2,
     BATCH_SIZE,
@@ -41,9 +41,9 @@ scaler = MinMaxScaler(feature_range=(0, 1))
 scaled_data = scaler.fit_transform(prices)
 
 # 4. Save the fitted scaler (CRITICAL for prediction)
-with open(SCALER_FILE, 'wb') as file:
+with open(SCALER_FILENAME, 'wb') as file:
     pickle.dump(scaler, file)
-print(f"✅ Scaler saved to {SCALER_FILE}")
+print(f"✅ Scaler saved to {SCALER_FILENAME}")
 
 # 5. Create Time-Step Sequences (X: input, y: target)
 def create_dataset(dataset, time_step):
@@ -84,5 +84,5 @@ model.fit(
 )
 print("Model training finished.")
 
-model.save(MODEL_FILE)
-print(f"✅ Trained model saved to {MODEL_FILE}")
+model.save(MODEL_FILENAME)
+print(f"✅ Trained model saved to {MODEL_FILENAME}")

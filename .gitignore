@@ -10,3 +10,5 @@ wheels/
 data.csv
 # Virtual environments
 .venv
+apps/rnn/feature_scaler.save
+apps/rnn/gru_stock_close.h5

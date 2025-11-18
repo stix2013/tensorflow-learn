@@ -3,15 +3,15 @@ from .get_data import get_data
 from .predict_multi_days import predict_multi_day
 
 # --- Parameters ---
-TICKER = 'GOOGL'
+TICKER = 'AAPL'
 TICKER_PERIOD = '90d'
 YEAR_COUNT = 2
 START_DATE = '2020-01-01'
 END_DATE = '2025-11-03'
 TIME_STEP = 60 # Look-back period
-MODEL_FILE = 'GOOGLE_prediction_model.keras'
-CSV_FILENAME = 'data.csv'
-SCALER_FILE = 'scaler.pkl'
+MODEL_FILENAME = 'AAPL_stocks_model.keras'
+CSV_FILENAME = 'AAPL_stocks.csv'
+SCALER_FILENAME = 'AAPL_scaler.pkl'
 TIME_STEP = 30
 ATE_COL_NAME = 'Date'
 PRICE_COL_NAME = 'Close'
@@ -22,7 +22,7 @@ BATCH_SIZE = 32
 TRAIN_DATA_PERC = 0.9
 NUM_FUTURE_DAYS = 3
 
-EPOCH_STEPS = 100
+EPOCH_STEPS = 50
 # Layers units
 LSTM_UNIT_1 = 64
 LSTM_UNIT_2 = 64

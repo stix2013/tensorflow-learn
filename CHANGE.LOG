@@ -1,0 +1,28 @@
+# Changelog
+
+All notable changes to this project will be documented in this file.
+The format is based on Keep a Changelog, and this project adheres to Semantic Versioning.
+
+## [Unreleased]
+
+### Added
+- Initial Model Context Protocol (MCP) framework in `packages/py-commonlib`.
+  - Core `MCP` class for tool registration and execution.
+  - `Tool` NamedTuple for tool definition.
+  - `register_tool` decorator for easy tool integration.
+  - `list_tools` and `execute_tool` methods.
+  - `tool_prompt` generation for LLM interaction.
+- Integrated two TensorFlow prediction tools (`predict_with_tensorflow`, `predict_with_another_tensorflow_model`) into the MCP framework via `packages/py-commonlib/src/py_commonlib/tf_tools.py`.
+- Added unit tests for `py-commonlib` package:
+  - `test_mcp.py`: Comprehensive tests for `MCP` class functionality.
+  - `test_tf_tools.py`: Tests for TensorFlow tool registration and prediction.
+
+### Changed
+- Refactored `MCP.register_tool` decorator to correctly handle optional arguments (e.g., custom descriptions).
+- Improved training parameters for `predict_with_another_tensorflow_model` in `tf_tools.py` (changed optimizer to 'sgd', increased epochs to 1000) for better convergence.
+
+### Fixed
+- `SyntaxError: unterminated string literal` in `main.py` demonstration script.
+- `AttributeError: 'str' object has no attribute '__name__'` in `MCP.tool_prompt` when handling type annotations.
+- Keras `UserWarning` regarding `input_shape` in `tf.keras.Sequential` models by explicitly using `tf.keras.Input`.
+- `ModuleNotFoundError` for `py_commonlib` and `tensorflow` during test execution by running `pytest` from the package directory and ensuring `pytest` installation.

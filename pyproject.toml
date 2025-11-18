@@ -12,7 +12,8 @@ members = [
 [tool.ruff]
 src = [
  "apps/stocks/src",
- "apps/lstm/src"
+ "apps/lstm/src",
+ "apps/rnn/src"
 ]
 line-length = 88
 
